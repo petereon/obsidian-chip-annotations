@@ -1,4 +1,4 @@
-import { Compartment } from "@codemirror/state";
+import { Compartment, Prec } from "@codemirror/state";
 import { Plugin } from "obsidian";
 import { compileRule } from "./src/RuleEngine";
 import { makeChipPlugin } from "./src/cm6/ChipPlugin";
@@ -19,7 +19,7 @@ export default class ChipAnnotationsPlugin extends Plugin {
     this.addSettingTab(new ChipAnnotationsSettingsTab(this.app, this));
 
     this.registerEditorExtension(
-      this.compartment.of(makeChipPlugin(() => this.compiled)),
+      Prec.high(this.compartment.of(makeChipPlugin(() => this.compiled))),
     );
 
     this.registerMarkdownPostProcessor((el, ctx) => {
