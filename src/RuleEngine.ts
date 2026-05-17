@@ -12,6 +12,7 @@ export function compileRule(rule: ChipRule): CompiledRule | null {
   }
 
   try {
+    // Rules are user-authored via plugin settings — treat as trusted (same as user scripts in vault).
     // eslint-disable-next-line no-new-func
     const fn = new Function("return " + rule.transform)();
     if (typeof fn !== "function") return null;
@@ -40,12 +41,17 @@ export function applyRules(
       const start = m.index;
       const end = start + m[0].length;
 
+      if (m[0].length === 0) {
+        regex.lastIndex++;
+        continue;
+      }
+
       if (covered.some(([cs, ce]) => start < ce && end > cs)) continue;
       covered.push([start, end]);
 
       let chipText: string;
       try {
-        chipText = String(transform(m[0], ...m.slice(1).map(String)));
+        chipText = String(transform(m[0], ...m.slice(1).map((g) => (g === undefined ? "" : String(g)))));
       } catch {
         console.warn(`[chip-annotations] Transform error in rule "${rule.name}"`);
         continue;

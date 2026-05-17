@@ -55,11 +55,12 @@ describe("applyRules", () => {
   });
 
   it("first rule wins when two rules match same text", () => {
-    const r1 = compileRule(rule({ id: "r1", regex: "\\[tag::\\s*([^\\]]+)\\]", transform: "(_, v) => `first:${v}`" }))!;
-    const r2 = compileRule(rule({ id: "r2", regex: "\\[tag::\\s*([^\\]]+)\\]", transform: "(_, v) => `second:${v}`" }))!;
+    const r1 = compileRule(rule({ id: "r1", regex: "\\[tag::\\s*([^\\]]+)\\]", transform: "(_, v) => `first:${v}`", color: "blue" }))!;
+    const r2 = compileRule(rule({ id: "r2", regex: "\\[tag::\\s*([^\\]]+)\\]", transform: "(_, v) => `second:${v}`", color: "green" }))!;
     const matches = applyRules("[tag:: x]", 0, [r1, r2]);
     expect(matches).toHaveLength(1);
     expect(matches[0].chipText).toBe("first:x");
+    expect(matches[0].color).toBe("blue");
   });
 
   it("skips match when transform throws", () => {
@@ -72,5 +73,12 @@ describe("applyRules", () => {
     const matches = applyRules("[tag:: x]", 100, [compiled]);
     expect(matches[0].from).toBe(100);
     expect(matches[0].to).toBe(109);
+  });
+
+  it("does not infinite loop on zero-width match regex", () => {
+    const zeroWidth = compileRule(rule({ regex: "a*" }))!;
+    const matches = applyRules("bbb", 0, [zeroWidth]);
+    // Zero-width matches on a*; result may be empty or have limited matches — crucially, must terminate
+    expect(Array.isArray(matches)).toBe(true);
   });
 });
