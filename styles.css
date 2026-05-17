@@ -1,0 +1,27 @@
+.chip-annotation {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.82em;
+  font-weight: 500;
+  line-height: 1.6;
+  cursor: pointer;
+  white-space: nowrap;
+  vertical-align: baseline;
+  color: var(--chip-color, var(--text-accent));
+  background: color-mix(in srgb, var(--chip-color, var(--text-accent)) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--chip-color, var(--text-accent)) 25%, transparent);
+  transition: background 100ms ease;
+}
+
+.chip-annotation:hover {
+  background: color-mix(in srgb, var(--chip-color, var(--text-accent)) 22%, transparent);
+}
+
+.chip-rule-card {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m, 6px);
+  padding: 8px 12px;
+  margin-bottom: 12px;
+}
