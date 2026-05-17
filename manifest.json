@@ -1,0 +1,10 @@
+{
+  "id": "obsidian-chip-annotations",
+  "name": "Chip Annotations",
+  "version": "0.1.0",
+  "minAppVersion": "1.4.0",
+  "description": "Render regex-matched text as inline styled chips via user-defined rules.",
+  "author": "Peter Vyboch",
+  "authorUrl": "",
+  "isDesktopOnly": false
+}
