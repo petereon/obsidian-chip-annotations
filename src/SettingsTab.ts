@@ -97,8 +97,6 @@ export class ChipAnnotationsSettingsTab extends PluginSettingTab {
           this.plugin.reloadExtension();
         });
         t.inputEl.rows = 2;
-        t.inputEl.style.fontFamily = "monospace";
-        t.inputEl.style.fontSize = "12px";
         return t;
       });
 

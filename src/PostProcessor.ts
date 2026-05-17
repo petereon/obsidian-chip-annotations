@@ -39,6 +39,11 @@ function processNode(node: Node, compiled: CompiledRule[]): void {
     return;
   }
 
+  // Skip code blocks — don't chip-ify text inside <pre> or <code>
+  if (node instanceof Element && (node.tagName === "PRE" || node.tagName === "CODE")) {
+    return;
+  }
+
   // Recurse into child nodes — clone list to avoid mutation during iteration
   for (const child of Array.from(node.childNodes)) {
     processNode(child, compiled);

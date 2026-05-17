@@ -25,3 +25,8 @@
   padding: 8px 12px;
   margin-bottom: 12px;
 }
+
+.chip-rule-card textarea {
+  font-family: monospace;
+  font-size: 12px;
+}
